@@ -1,5 +1,5 @@
- Container import_drill_3113-redis-1  Running
  Container import_drill_3113-pg-1  Running
+ Container import_drill_3113-redis-1  Running
 ============================================================
 [PASS] G1-AC1 e2e single clean run with full log
        drill_log=drill_log_20261211.md clean_env=clean_env_20261211.md

@@ -38,6 +38,9 @@ jobs:
 
   compose-drill:
     runs-on: ubuntu-latest
+    env:
+      # CI-only fictional value provided via the environment (no default in the repo)
+      POSTGRES_PASSWORD: drill_ci_only
     steps:
       - uses: actions/checkout@v4
       - name: clean environment (compose down -v, up --build)

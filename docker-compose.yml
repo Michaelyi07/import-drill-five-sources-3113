@@ -4,8 +4,9 @@ services:
     environment:
       POSTGRES_DB: import_drill
       POSTGRES_USER: drill
-      # fictional drill credential; override via .env in any real deployment
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-drill_local_only_3113}
+      # secrets come exclusively from the environment: no default password is baked in;
+      # provide it via .env (see .env.example) or the environment
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required (copy .env.example to .env)}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -27,7 +28,7 @@ services:
       context: .
       dockerfile: backend/Dockerfile
     environment:
-      DATABASE_URL: postgresql+psycopg2://drill:${POSTGRES_PASSWORD:-drill_local_only_3113}@pg:5432/import_drill
+      DATABASE_URL: postgresql+psycopg2://drill:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required (copy .env.example to .env)}@pg:5432/import_drill
       REDIS_URL: redis://redis:6379/0
       IMPORT_DATA_DIR: /srv/data/samples
       IMPORT_ROLLBACK_DAYS: ${IMPORT_ROLLBACK_DAYS:-7}

@@ -31,9 +31,9 @@ rehearsal: total=30 applied=28 skipped=2 warned=1
   check CHK_ISSUE_PROFILE defect_related=True expected=3 planted defects per answer_key actual=3 issues observed passed=True
 ...
 == STEP 5.5b COMMIT interaction_record ==
-commit: batch_id=3bb5109d-9f05-46de-93e9-4b66f6bef803 seq=5 applied=20 skipped=2 warned=0
+commit: batch_id=6950ad40-76eb-4827-b237-4e758d2c0ce8 seq=5 applied=20 skipped=2 warned=0
 ...
-DRILL PASSED in 0.743s
+DRILL PASSED in 0.765s
 ```
 
 ## AC2 — Rolling back the member roster batch first returns LATER_BATCH_EXISTS (visible in logs)
@@ -42,7 +42,7 @@ Excerpt from `evidence/drill_log_20261211.md` (raw HTTP status + response body; 
 
 ```
 == STEP 6: ROLLBACK DRILL - attempt member_roster rollback first (expect LATER_BATCH_EXISTS) ==
-HTTP 409 body: {"code":"LATER_BATCH_EXISTS","message":"later committed batch(es) exist; roll them back first (LIFO)","later_batch_ids":["3bb5109d-...","aed9d185-...","188ad8ac-...","397bbb62-..."],"later_categories":["interaction_record","activity_record","lease_ledger","contract_ledger"]}
+HTTP 409 body: {"code":"LATER_BATCH_EXISTS","message":"later committed batch(es) exist; roll them back first (LIFO)","later_batch_ids":["6950ad40-...","f68f2ecc-...","03d858a7-...","67acd162-..."],"later_categories":["interaction_record","activity_record","lease_ledger","contract_ledger"]}
 ```
 
 ## AC3 — Reverse-order rollback restores the pre-import baseline (test assertion)
@@ -53,7 +53,7 @@ Excerpt from `evidence/drill_log_20261211.md` (interaction -> activity -> lease 
 == STEP 7: reverse-order rollback: interaction -> activity -> lease -> contract -> member roster ==
 rollback interaction_record: HTTP 200 body: {"batch_id":"3bb5109d-...","category":"interaction_record","status":"rolled_back","soft_deleted":20,"rolled_back_at":"2026-12-11T05:32:18.835987+00:00"}
 ...
-rollback member_roster: HTTP 200 body: {"batch_id":"cb26295b-...","category":"member_roster","status":"rolled_back","soft_deleted":28,"rolled_back_at":"2026-12-11T05:32:18.971859+00:00"}
+rollback member_roster: HTTP 200 body: {"batch_id":"03f064f6-...","category":"member_roster","status":"rolled_back","soft_deleted":28,"rolled_back_at":"2026-12-11T06:07:04.061354+00:00"}
 == STEP 8: baseline assertion after full reverse rollback ==
 final counts: {"member_roster": 0, "contract_ledger": 0, "lease_ledger": 0, "activity_record": 0, "interaction_record": 0}
 baseline restored: all business tables match the pre-import counts (deleted_at IS NULL)
@@ -78,7 +78,7 @@ PASS: manual quick-reference covers all codes; set difference empty in both dire
 
 ```
 $ sudo docker compose run --rm api python -m pytest -q
-12 passed, 3 warnings in 5.96s
+12 passed, 3 warnings in 5.97s
 ```
 
 Full output: `evidence/pytest_20261211.md`. The suite covers: AC1-AC3 end-to-end, commit-order enforcement (`E_BATCH_ORDER`), zero-side-effect rehearsal, `E_UNKNOWN_BATCH` / `E_NOT_COMMITTED` / `ROLLBACK_EXPIRED` guards, soft-delete (never physical), unified convention columns on all business tables, integer-cents `bigint` money columns, and the AC4 comparison script.

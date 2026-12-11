@@ -10,3 +10,4 @@ delivery_brief.md
 precheck_bak/
 *.log
 *.precheck_bak_*.docx
+.env

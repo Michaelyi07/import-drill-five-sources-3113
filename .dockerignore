@@ -1,0 +1,8 @@
+evidence/precheck_result_*.json
+evidence/waiter_result_*.json
+evidence/submit_*.py
+evidence/solution_text.txt
+.git/
+**/__pycache__/
+**/.pytest_cache/
+*.pyc

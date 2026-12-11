@@ -1,0 +1,46 @@
+name: import-drill
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    services:
+      pg:
+        image: postgres:16
+        env:
+          POSTGRES_DB: import_drill
+          POSTGRES_USER: drill
+          POSTGRES_PASSWORD: drill_ci_only
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U drill -d import_drill"
+          --health-interval 3s --health-timeout 3s --health-retries 30
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 3s --health-timeout 3s --health-retries 30
+    env:
+      DATABASE_URL: postgresql+psycopg2://drill:drill_ci_only@127.0.0.1:5432/import_drill
+      REDIS_URL: redis://127.0.0.1:6379/0
+      IMPORT_DATA_DIR: ${{ github.workspace }}/data/samples
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r backend/requirements.txt
+      - run: python -m pytest -q
+
+  compose-drill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: clean environment (compose down -v, up --build)
+        run: scripts/clean_env.sh
+      - name: end-to-end drill + reverse-order rollback
+        run: docker compose run --rm api python tools/run_drill.py --base http://api:8000

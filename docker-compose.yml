@@ -1,0 +1,43 @@
+services:
+  pg:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: import_drill
+      POSTGRES_USER: drill
+      # fictional drill credential; override via .env in any real deployment
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-drill_local_only_3113}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U drill -d import_drill"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg2://drill:${POSTGRES_PASSWORD:-drill_local_only_3113}@pg:5432/import_drill
+      REDIS_URL: redis://redis:6379/0
+      IMPORT_DATA_DIR: /srv/data/samples
+      IMPORT_ROLLBACK_DAYS: ${IMPORT_ROLLBACK_DAYS:-7}
+    ports:
+      - "${API_PORT:-18000}:8000"
+    depends_on:
+      pg:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  pgdata:

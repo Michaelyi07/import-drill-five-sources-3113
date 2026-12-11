@@ -1,0 +1,82 @@
+{
+  "members.csv": {
+    "planted_defects": [
+      {
+        "row": 7,
+        "code": "E_MISSING_REQUIRED",
+        "severity": "fail"
+      },
+      {
+        "row": 12,
+        "code": "E_DUP_NATURAL_KEY",
+        "severity": "fail"
+      },
+      {
+        "row": 18,
+        "code": "E_INVALID_PHONE",
+        "severity": "warn"
+      }
+    ]
+  },
+  "contracts.csv": {
+    "planted_defects": [
+      {
+        "row": 5,
+        "code": "E_UNKNOWN_MEMBER_REF",
+        "severity": "fail"
+      },
+      {
+        "row": 11,
+        "code": "E_AMOUNT_NOT_INTEGER_CENTS",
+        "severity": "fail"
+      },
+      {
+        "row": 16,
+        "code": "W_AMOUNT_NEGATIVE",
+        "severity": "warn"
+      }
+    ]
+  },
+  "leases.csv": {
+    "planted_defects": [
+      {
+        "row": 6,
+        "code": "E_UNKNOWN_CONTRACT_REF",
+        "severity": "fail"
+      },
+      {
+        "row": 14,
+        "code": "E_DATE_RANGE_INVALID",
+        "severity": "fail"
+      }
+    ]
+  },
+  "activities.csv": {
+    "planted_defects": [
+      {
+        "row": 9,
+        "code": "W_FUTURE_DATE",
+        "severity": "warn"
+      },
+      {
+        "row": 13,
+        "code": "E_UNKNOWN_MEMBER_REF",
+        "severity": "fail"
+      }
+    ]
+  },
+  "interactions.csv": {
+    "planted_defects": [
+      {
+        "row": 4,
+        "code": "E_MISSING_REQUIRED",
+        "severity": "fail"
+      },
+      {
+        "row": 20,
+        "code": "E_UNKNOWN_MEMBER_REF",
+        "severity": "fail"
+      }
+    ]
+  }
+}

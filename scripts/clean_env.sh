@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
 # Clean environment: tear down volumes, rebuild, wait for a fresh schema, then verify health.
 # AC1 evidence: the whole e2e drill runs once against this fresh stack.
+#
+# SCOPE NOTE: `docker compose down -v` removes only THIS compose project's resources
+# (containers + the import_drill_3113_pgdata volume) — it never touches other projects
+# or shared clusters. It exists because the acceptance criterion requires a clean
+# environment; do not run it against a shared database host.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-echo "== docker compose down -v (drop volumes = drop schema) =="
+echo "== docker compose down -v (drops ONLY this project's volume: import_drill_3113_pgdata) =="
 docker compose down -v
 
 echo "== docker compose up -d --build =="

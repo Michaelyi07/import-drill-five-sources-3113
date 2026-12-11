@@ -51,7 +51,7 @@ Excerpt from `evidence/drill_log_20261211.md` (interaction -> activity -> lease 
 
 ```
 == STEP 7: reverse-order rollback: interaction -> activity -> lease -> contract -> member roster ==
-rollback interaction_record: HTTP 200 body: {"batch_id":"3bb5109d-...","category":"interaction_record","status":"rolled_back","soft_deleted":20,"rolled_back_at":"2026-12-11T05:32:18.835987+00:00"}
+rollback interaction_record: HTTP 200 body: {"batch_id":"6950ad40-76eb-4827-b237-4e758d2c0ce8","category":"interaction_record","status":"rolled_back","soft_deleted":20,"rolled_back_at":"2026-12-11T06:07:03.924594+00:00"}
 ...
 rollback member_roster: HTTP 200 body: {"batch_id":"03f064f6-...","category":"member_roster","status":"rolled_back","soft_deleted":28,"rolled_back_at":"2026-12-11T06:07:04.061354+00:00"}
 == STEP 8: baseline assertion after full reverse rollback ==

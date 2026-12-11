@@ -11,3 +11,5 @@ precheck_bak/
 *.log
 *.precheck_bak_*.docx
 .env
+hallucination_basis_*.json
+precheck_result_3113_r2.json
